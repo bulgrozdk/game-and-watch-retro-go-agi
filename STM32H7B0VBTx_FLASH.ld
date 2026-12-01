@@ -349,6 +349,28 @@ SECTIONS
   }
   _OVERLAY_GW_BSS_SIZE = SIZEOF(.overlay_gw_bss);
 
+  .overlay_agi __RAM_EMU_START__ : {
+    . = ALIGN(4);
+    __ram_emu_agi_start__ = .;
+    build/agi/*.o (.data. data* .text .text* .rodata .rodata*)
+    . = ALIGN(4);
+    _OVERLAY_AGI_LOAD_END = .;
+  } AT> EXTFLASH
+  _OVERLAY_AGI_LOAD_START = LOADADDR(.overlay_agi);
+  _OVERLAY_AGI_SIZE = SIZEOF(.overlay_agi);
+
+  .overlay_agi_bss _OVERLAY_AGI_LOAD_END : {
+    . = ALIGN(4);
+    _OVERLAY_AGI_BSS_START = .;
+    build/agi/*.o (.bss .bss*)
+    . = ALIGN(4);
+    build/agi/*.o (COMMON)
+    __ram_emu_agi_end__ = .;
+    _OVERLAY_AGI_BSS_END = .;
+    ASSERT(ABSOLUTE(_OVERLAY_AGI_BSS_END) < __RAM_EMU_END__, "Error: AGI BSS overflow");
+  }
+  _OVERLAY_AGI_BSS_SIZE = SIZEOF(.overlay_agi_bss);
+
 
   /* Place this symbol after the last overlay definition */
   .overlay_end : {

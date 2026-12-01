@@ -216,3 +216,8 @@ Please join the [Discord](https://discord.gg/vVcwrrHTNJ).
 ## LICENSE
 
 This project is licensed under the GPLv2. Some components are also available under the MIT license. Respective copyrights apply to each component.
+
+
+## Sierra AGI (King's Quest)
+
+This fork can also run Sierra AGI adventure games (e.g. King's Quest I) as an emulator tab. See [docs/AGI.md](docs/AGI.md).

@@ -1,0 +1,16 @@
+# Title screen -> castle -> walk -> examine -> inventory -> menu
+cycles 40
+key 32 0
+cycles 100
+enter
+cycles 60
+shot kq1_room1.ppm
+type look at bridge
+delayed_shot 10 kq1_message.ppm
+delayed 13 20
+cycles 6
+tab
+delayed_shot 10 kq1_inventory.ppm
+delayed 13 20
+cycles 6
+var 0

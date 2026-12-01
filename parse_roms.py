@@ -60,6 +60,7 @@ SAVE_SIZES = {
     "sg": 60 * 1024,
     "pce": 76 * 1024,
     "gw": 4 * 1024,
+    "agi": 16 * 1024,
 }
 
 
@@ -706,6 +707,20 @@ class ROMParser:
         total_save_size += save_size
         total_rom_size += rom_size
         build_config += "#define ENABLE_EMULATOR_GW\n" if rom_size > 0 else ""
+
+        # Sierra AGI games (packed with tools/pack_agi.py). Never compressed:
+        # the interpreter reads resources in place from external flash.
+        save_size, rom_size = self.generate_system(
+            "Core/Src/retro-go/agi_roms.c",
+            "Sierra AGI",
+            "agi_system",
+            "agi",
+            ["agi"],
+            "SAVE_AGI_",
+        )
+        total_save_size += save_size
+        total_rom_size += rom_size
+        build_config += "#define ENABLE_EMULATOR_AGI\n" if rom_size > 0 else ""
 
         total_size = total_save_size + total_rom_size
 
